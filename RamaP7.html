@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penilaian Harian - Persamaan Kuadrat</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #2d3748;
+            line-height: 1.8;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* NAVIGASI TAB */
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            background-color: #2b6cb0;
+            padding: 10px;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.5);
+            padding: 8px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background-color: white;
+            color: #2b6cb0;
+            border-color: white;
+        }
+
+        /* KONTEN */
+        .content {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* IDENTITAS SISWA */
+        .identitas {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .identitas h3 {
+            color: #2b6cb0;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #bee3f8;
+            padding-bottom: 8px;
+        }
+
+        .identitas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .identitas-item label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            color: #4a5568;
+        }
+
+        .identitas-item input {
+            width: 100%;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .identitas-item input:focus {
+            outline: none;
+            border-color: #2b6cb0;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid #2b6cb0;
+        }
+
+        .card h2 {
+            color: #1a365d;
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ebf8ff;
+        }
+
+        .card h3 {
+            color: #2b6cb0;
+            font-size: 17px;
+            margin: 15px 0 10px 0;
+        }
+
+        .card h4 {
+            color: #2c5282;
+            font-size: 15px;
+            margin: 12px 0 8px 0;
+        }
+
+        /* MATERI BOX */
+        .materi-box {
+            background: #ebf8ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #bee3f8;
+        }
+
+        .rumus-box {
+            background: #f0fff4;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #9ae6b4;
+            text-align: center;
+        }
+
+        .rumus-box p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #276749;
+        }
+
+        .contoh-box {
+            background: #fffbeb;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #f6e05e;
+        }
+
+        .contoh-box h4 {
+            color: #744210;
+            margin-bottom: 10px;
+        }
+
+        .langkah {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-left: 4px solid #4299e1;
+        }
+
+        .langkah strong {
+            color: #2b6cb0;
+        }
+
+        .info-box {
+            background: #fff5f5;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border: 1px solid #fed7d7;
+        }
+
+        .info-box p {
+            color: #c53030;
+            font-weight: 600;
+        }
+
+        /* TABEL */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #2b6cb0;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* SOAL */
+        .soal-number {
+            background: #2b6cb0;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .soal-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid #4299e1;
+        }
+
+        .soal-card p {
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        /* PILIHAN GANDA */
+        .pilihan-option {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pilihan-option:hover {
+            border-color: #4299e1;
+            background-color: #ebf8ff;
+        }
+
+        .pilihan-option input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .pilihan-option label {
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* ISIAN */
+        .isian-group {
+            margin: 12px 0;
+        }
+
+        .isian-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            color: #4a5568;
+        }
+
+        .isian-group input[type="text"],
+        .isian-group textarea {
+            width: 100%;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .isian-group input[type="text"]:focus,
+        .isian-group textarea:focus {
+            outline: none;
+            border-color: #2b6cb0;
+            box-shadow: 0 0 0 3px rgba(43,108,176,0.1);
+        }
+
+        .isian-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .isian-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* LANGKAH ISIAN */
+        .langkah-isian {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .langkah-isian h5 {
+            color: #2b6cb0;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        /* TABEL ISIAN */
+        .tabel-isian {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        .tabel-isian th {
+            background-color: #4299e1;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .tabel-isian td {
+            padding: 8px 10px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .tabel-isian input {
+            width: 80px;
+            border: 2px solid #bee3f8;
+            border-radius: 6px;
+            padding: 5px 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .tabel-isian input:focus {
+            outline: none;
+            border-color: #2b6cb0;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* TOMBOL */
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #276749, #38a169);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(56,161,105,0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(56,161,105,0.4);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #c53030, #e53e3e);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 15px;
+            box-shadow: 0 4px 12px rgba(229,62,62,0.3);
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #744210, #d69e2e);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 15px;
+            box-shadow: 0 4px 12px rgba(214,158,46,0.3);
+        }
+
+        .btn-print:hover {
+            transform: translateY(-2px);
+        }
+
+        /* KUNCI JAWABAN */
+        .kunci-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid #38a169;
+        }
+
+        .kunci-card h3 {
+            color: #276749;
+            margin-bottom: 15px;
+        }
+
+        .jawaban-benar {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #38a169;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* SKOR */
+        .skor-container {
+            background: linear-gradient(135deg, #1a365d, #2b6cb0);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .skor-angka {
+            font-size: 64px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .skor-label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .predikat {
+            display: inline-block;
+            background: white;
+            color: #2b6cb0;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        /* PEDOMAN */
+        .pedoman-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* DIVIDER */
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, #bee3f8, #2b6cb0, #bee3f8);
+            margin: 20px 0;
+            border-radius: 2px;
+        }
+
+        /* PRINT */
+        @media print {
+            .tab-container,
+            .btn-container,
+            .header {
+                display: none;
+            }
+
+            .tab-content {
+                display: block !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .card, .soal-card, .kunci-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .identitas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .isian-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .skor-angka {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>📐 Penilaian Harian Matematika</h1>
+    <p>Kelas X SMA &nbsp;|&nbsp; Materi: Persamaan Kuadrat</p>
+</div>
+
+<!-- NAVIGASI TAB -->
+<div class="tab-container">
+    <button class="tab-btn active" onclick="showTab('materi')">📚 Materi</button>
+    <button class="tab-btn" onclick="showTab('soal-pg')">📝 Pilihan Ganda</button>
+    <button class="tab-btn" onclick="showTab('soal-isian')">✏️ Isian Singkat</button>
+    <button class="tab-btn" onclick="showTab('soal-uraian')">📄 Uraian</button>
+    <button class="tab-btn" onclick="showTab('kunci')">🔑 Kunci Jawaban</button>
+    <button class="tab-btn" onclick="showTab('pedoman')">📊 Pedoman Skor</button>
+</div>
+
+<div class="content">
+
+<!-- ===================== TAB MATERI ===================== -->
+<div id="materi" class="tab-content active">
+
+    <!-- IDENTITAS -->
+    <div class="identitas">
+        <h3>📋 Identitas Siswa</h3>
+        <div class="identitas-grid">
+            <div class="identitas-item">
+                <label>Nama Lengkap</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="identitas-item">
+                <label>Kelas</label>
+                <input type="text" id="kelas" placeholder="Contoh: X-A">
+            </div>
+            <div class="identitas-item">
+                <label>Nomor Absen</label>
+                <input type="text" id="absen" placeholder="Masukkan nomor absen">
+            </div>
+            <div class="identitas-item">
+                <label>Tanggal</label>
+                <input type="date" id="tanggal">
+            </div>
+        </div>
+    </div>
+
+    <!-- MATERI 1 -->
+    <div class="card">
+        <h2>📌 1. Bentuk Umum Persamaan Kuadrat</h2>
+
+        <p>Persamaan kuadrat adalah persamaan dengan <strong>pangkat tertinggi variabelnya adalah 2</strong>.</p>
+
+        <div class="rumus-box">
+            <p>Bentuk Umum:</p>
+            \[ ax^2 + bx + c = 0, \quad a \neq 0 \]
+        </div>
+
+        <h3>Keterangan Unsur-Unsur:</h3>
+        <table>
+            <tr>
+                <th>Simbol</th>
+                <th>Nama</th>
+                <th>Keterangan</th>
+            </tr>
+            <tr>
+                <td>\(x\)</td>
+                <td>Variabel</td>
+                <td>Peubah dalam persamaan</td>
+            </tr>
+            <tr>
+                <td>\(a\)</td>
+                <td>Koefisien \(x^2\)</td>
+                <td>Angka yang mengalikan \(x^2\), <strong>tidak boleh 0</strong></td>
+            </tr>
+            <tr>
+                <td>\(b\)</td>
+                <td>Koefisien \(x\)</td>
+                <td>Angka yang mengalikan \(x\)</td>
+            </tr>
+            <tr>
+                <td>\(c\)</td>
+                <td>Konstanta</td>
+                <td>Angka yang berdiri sendiri, tidak mengalikan variabel</td>
+            </tr>
+        </table>
+
+        <div class="divider"></div>
+
+        <h3>Contoh Soal:</h3>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 1 (Langsung diketahui)</h4>
+            <p>Tentukan nilai a, b, dan c dari: \(2x^2 + 5x + 3 = 0\)</p>
+            <div class="langkah">
+                <strong>Penyelesaian:</strong><br>
+                Bandingkan dengan \(ax^2+bx+c=0\)<br><br>
+                \(a = 2\), &nbsp; \(b = 5\), &nbsp; \(c = 3\)
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 2 (Perlu diubah dulu)</h4>
+            <p>Tentukan nilai a, b, dan c dari: \(x(x+4) = 5\)</p>
+            <div class="langkah">
+                <strong>Langkah 1:</strong> Ubah ke bentuk umum<br>
+                \(x^2 + 4x = 5\)<br>
+                \(x^2 + 4x - 5 = 0\)
+            </div>
+            <div class="langkah">
+                <strong>Langkah 2:</strong> Bandingkan dengan \(ax^2+bx+c=0\)<br><br>
+                \(a = 1\), &nbsp; \(b = 4\), &nbsp; \(c = -5\)
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 3 (Ruas kanan dipindah)</h4>
+            <p>Tentukan nilai a, b, dan c dari: \(3x^2 = 5x + 2\)</p>
+            <div class="langkah">
+                <strong>Langkah 1:</strong> Pindahkan ke ruas kiri<br>
+                \(3x^2 - 5x - 2 = 0\)
+            </div>
+            <div class="langkah">
+                <strong>Langkah 2:</strong> Bandingkan dengan \(ax^2+bx+c=0\)<br><br>
+                \(a = 3\), &nbsp; \(b = -5\), &nbsp; \(c = -2\)
+            </div>
+        </div>
+    </div>
+
+    <!-- MATERI 2 -->
+    <div class="card">
+        <h2>📌 2. Menentukan Akar-Akar dengan Faktorisasi</h2>
+
+        <h3>🔹 Faktorisasi ketika a = 1</h3>
+        <div class="materi-box">
+            <p>Bentuk: \(x^2 + bx + c = 0\)</p><br>
+            <p>Cari dua bilangan <strong>p</strong> dan <strong>q</strong> yang memenuhi:</p>
+            \[ p + q = b \quad \text{dan} \quad p \times q = c \]
+            <p>Sehingga: \((x+p)(x+q) = 0\)</p>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 1 (a = 1, semua positif)</h4>
+            <p>\(x^2 + 5x + 6 = 0\)</p>
+            <div class="langkah">
+                Cari dua bilangan: dijumlahkan = <strong>5</strong>, dikalikan = <strong>6</strong><br>
+                Bilangan tersebut adalah <strong>2 dan 3</strong>
+            </div>
+            <div class="langkah">
+                \((x+2)(x+3) = 0\)<br>
+                \(\boxed{x = -2 \quad \text{atau} \quad x = -3}\)
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 2 (a = 1, ada nilai negatif)</h4>
+            <p>\(x^2 - 5x + 6 = 0\)</p>
+            <div class="langkah">
+                Cari dua bilangan: dijumlahkan = <strong>-5</strong>, dikalikan = <strong>6</strong><br>
+                Bilangan tersebut adalah <strong>-2 dan -3</strong>
+            </div>
+            <div class="langkah">
+                \((x-2)(x-3) = 0\)<br>
+                \(\boxed{x = 2 \quad \text{atau} \quad x = 3}\)
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 3 (a = 1, konstanta negatif)</h4>
+            <p>\(x^2 + 2x - 8 = 0\)</p>
+            <div class="langkah">
+                Cari dua bilangan: dijumlahkan = <strong>2</strong>, dikalikan = <strong>-8</strong><br>
+                Bilangan tersebut adalah <strong>4 dan -2</strong>
+            </div>
+            <div class="langkah">
+                \((x+4)(x-2) = 0\)<br>
+                \(\boxed{x = -4 \quad \text{atau} \quad x = 2}\)
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>🔹 Faktorisasi ketika a ≠ 1</h3>
+        <div class="materi-box">
+            <p>Bentuk: \(ax^2 + bx + c = 0\)</p><br>
+            <strong>Langkah-langkah:</strong>
+            <ol style="margin-left:20px; margin-top:10px;">
+                <li>Kalikan nilai <strong>a</strong> dan <strong>c</strong></li>
+                <li>Cari dua bilangan p dan q: \(p + q = b\) dan \(p \times q = a \times c\)</li>
+                <li>Pecah suku tengah \(bx\) menjadi \(px + qx\)</li>
+                <li>Faktorkan dengan pengelompokan</li>
+            </ol>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 4 (a ≠ 1, semua positif)</h4>
+            <p>\(2x^2 + 7x + 3 = 0\)</p>
+            <div class="langkah">
+                <strong>Langkah 1:</strong> \(a \times c = 2 \times 3 = 6\)
+            </div>
+            <div class="langkah">
+                <strong>Langkah 2:</strong> Cari dua bilangan: dijumlahkan = <strong>7</strong>, dikalikan = <strong>6</strong><br>
+                Bilangan tersebut adalah <strong>6 dan 1</strong>
+            </div>
+            <div class="langkah">
+                <strong>Langkah 3:</strong> Pecah suku tengah:<br>
+                \(2x^2 + 6x + 1x + 3 = 0\)
+            </div>
+            <div class="langkah">
+                <strong>Langkah 4:</strong> Faktorkan:<br>
+                \(2x(x+3) + 1(x+3) = 0\)<br>
+                \((2x+1)(x+3) = 0\)<br>
+                \(\boxed{x = -\dfrac{1}{2} \quad \text{atau} \quad x = -3}\)
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 5 (a ≠ 1, ada nilai negatif)</h4>
+            <p>\(2x^2 - 5x - 3 = 0\)</p>
+            <div class="langkah">
+                <strong>Langkah 1:</strong> \(a \times c = 2 \times (-3) = -6\)
+            </div>
+            <div class="langkah">
+                <strong>Langkah 2:</strong> Cari dua bilangan: dijumlahkan = <strong>-5</strong>, dikalikan = <strong>-6</strong><br>
+                Bilangan tersebut adalah <strong>-6 dan 1</strong>
+            </div>
+            <div class="langkah">
+                <strong>Langkah 3:</strong> Pecah suku tengah:<br>
+                \(2x^2 - 6x + 1x - 3 = 0\)
+            </div>
+            <div class="langkah">
+                <strong>Langkah 4:</strong> Faktorkan:<br>
+                \(2x(x-3) + 1(x-3) = 0\)<br>
+                \((2x+1)(x-3) = 0\)<br>
+                \(\boxed{x = -\dfrac{1}{2} \quad \text{atau} \quad x = 3}\)
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 6 (a ≠ 1, koefisien berbeda tanda)</h4>
+            <p>\(3x^2 + 5x - 2 = 0\)</p>
+            <div class="langkah">
+                <strong>Langkah 1:</strong> \(a \times c = 3 \times (-2) = -6\)
+            </div>
+            <div class="langkah">
+                <strong>Langkah 2:</strong> Cari dua bilangan: dijumlahkan = <strong>5</strong>, dikalikan = <strong>-6</strong><br>
+                Bilangan tersebut adalah <strong>6 dan -1</strong>
+            </div>
+            <div class="langkah">
+                <strong>Langkah 3:</strong> Pecah suku tengah:<br>
+                \(3x^2 + 6x - 1x - 2 = 0\)
+            </div>
+            <div class="langkah">
+                <strong>Langkah 4:</strong> Faktorkan:<br>
+                \(3x(x+2) - 1(x+2) = 0\)<br>
+                \((3x-1)(x+2) = 0\)<br>
+                \(\boxed{x = \dfrac{1}{3} \quad \text{atau} \quad x = -2}\)
+            </div>
+        </div>
+    </div>
+
+    <!-- MATERI 3 -->
+    <div class="card">
+        <h2>📌 3. Diskriminan</h2>
+
+        <div class="rumus-box">
+            \[ D = b^2 - 4ac \]
+        </div>
+
+        <table>
+            <tr>
+                <th>Nilai D</th>
+                <th>Jenis Akar</th>
+            </tr>
+            <tr>
+                <td>\(D > 0\)</td>
+                <td>✅ Dua akar real berbeda</td>
+            </tr>
+            <tr>
+                <td>\(D = 0\)</td>
+                <td>✅ Dua akar real sama</td>
+            </tr>
+            <tr>
+                <td>\(D < 0\)</td>
+                <td>❌ Tidak mempunyai akar real</td>
+            </tr>
+        </table>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 1 (D &gt; 0)</h4>
+            <p>\(x^2 - 5x + 4 = 0\) &nbsp; → &nbsp; \(a=1, b=-5, c=4\)</p>
+            <div class="langkah">
+                \(D = (-5)^2 - 4(1)(4) = 25 - 16 = 9\)<br>
+                Karena \(D = 9 > 0\): <strong>Dua akar real berbeda</strong>
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 2 (D = 0)</h4>
+            <p>\(x^2 - 6x + 9 = 0\) &nbsp; → &nbsp; \(a=1, b=-6, c=9\)</p>
+            <div class="langkah">
+                \(D = (-6)^2 - 4(1)(9) = 36 - 36 = 0\)<br>
+                Karena \(D = 0\): <strong>Dua akar real sama</strong>
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 3 (D &lt; 0)</h4>
+            <p>\(x^2 + 2x + 5 = 0\) &nbsp; → &nbsp; \(a=1, b=2, c=5\)</p>
+            <div class="langkah">
+                \(D = (2)^2 - 4(1)(5) = 4 - 20 = -16\)<br>
+                Karena \(D = -16 < 0\): <strong>Tidak mempunyai akar real</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- MATERI 4 -->
+    <div class="card">
+        <h2>📌 4. Membuat Persamaan Kuadrat Baru</h2>
+
+        <div class="materi-box">
+            <p>Jika \(x_1\) dan \(x_2\) adalah akar-akar persamaan \(ax^2+bx+c=0\), maka:</p>
+            \[ x_1 + x_2 = \frac{-b}{a} \quad \text{(Jumlah akar)} \]
+            \[ x_1 \times x_2 = \frac{c}{a} \quad \text{(Hasil kali akar)} \]
+            <br>
+            <p>Persamaan kuadrat baru:</p>
+            \[ x^2 - (x_1+x_2)x + (x_1 \times x_2) = 0 \]
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 1 (Dari akar yang diketahui)</h4>
+            <p>Buatlah persamaan kuadrat yang akar-akarnya <strong>2 dan 5</strong>.</p>
+            <div class="langkah">
+                \(x_1 + x_2 = 2 + 5 = 7\)<br>
+                \(x_1 \times x_2 = 2 \times 5 = 10\)<br><br>
+                \(\boxed{x^2 - 7x + 10 = 0}\)
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 2 (Akar baru dari akar yang diketahui)</h4>
+            <p>Diketahui \(x^2 - 5x + 6 = 0\) berakar \(x_1\) dan \(x_2\). Buat persamaan baru yang akar-akarnya \((x_1+2)\) dan \((x_2+2)\).</p>
+            <div class="langkah">
+                Dari persamaan asal: \(x_1+x_2 = 5\) dan \(x_1 \times x_2 = 6\)
+            </div>
+            <div class="langkah">
+                Jumlah akar baru: \((x_1+2)+(x_2+2) = 5+4 = 9\)
+            </div>
+            <div class="langkah">
+                Hasil kali akar baru: \((x_1+2)(x_2+2) = 6 + 2(5) + 4 = 20\)
+            </div>
+            <div class="langkah">
+                \(\boxed{x^2 - 9x + 20 = 0}\)
+            </div>
+        </div>
+
+        <div class="contoh-box">
+            <h4>✏️ Contoh 3 (Akar kebalikan)</h4>
+            <p>Diketahui \(2x^2 - 6x + 4 = 0\) berakar \(x_1\) dan \(x_2\). Buat persamaan baru yang akar-akarnya \(\dfrac{1}{x_1}\) dan \(\dfrac{1}{x_2}\).</p>
+            <div class="langkah">
+                \(x_1+x_2 = \dfrac{6}{2} = 3\) &nbsp; dan &nbsp; \(x_1 \times x_2 = \dfrac{4}{2} = 2\)
+            </div>
+            <div class="langkah">
+                Jumlah: \(\dfrac{1}{x_1}+\dfrac{1}{x_2} = \dfrac{x_1+x_2}{x_1 x_2} = \dfrac{3}{2}\)
+            </div>
+            <div class="langkah">
+                Hasil kali: \(\dfrac{1}{x_1} \times \dfrac{1}{x_2} = \dfrac{1}{x_1 x_2} = \dfrac{1}{2}\)
+            </div>
+            <div class="langkah">
+                \(x^2 - \dfrac{3}{2}x + \dfrac{1}{2} = 0\) &nbsp; (×2)<br><br>
+                \(\boxed{2x^2 - 3x + 1 = 0}\)
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-submit" onclick="showTab('soal-pg')">Mulai Mengerjakan Soal →</button>
+    </div>
+
+</div>
+
+<!-- ===================== TAB PILIHAN GANDA ===================== -->
+<div id="soal-pg" class="tab-content">
+
+    <div class="section-title">📝 A. Pilihan Ganda (12 Soal)</div>
+    <p style="margin-bottom:20px; color:#4a5568;">Pilihlah jawaban yang paling tepat!</p>
+
+    <!-- SOAL 1 -->
+    <div class="soal-card">
+        <div class="soal-number">1</div>
+        <p>Bentuk berikut yang merupakan <strong>persamaan kuadrat</strong> adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg1" value="a"><label>a. &nbsp; \(3x + 2 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg1" value="b"><label>b. &nbsp; \(x^3 - 4 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg1" value="c"><label>c. &nbsp; \(2x^2 - 5x + 1 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg1" value="d"><label>d. &nbsp; \(x^{-1} + 2 = 0\)</label></div>
+    </div>
+
+    <!-- SOAL 2 -->
+    <div class="soal-card">
+        <div class="soal-number">2</div>
+        <p>Pada persamaan \(4x^2 - 7x + 3 = 0\), nilai <strong>a, b, dan c</strong> berturut-turut adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg2" value="a"><label>a. &nbsp; \(4, \ 7, \ 3\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg2" value="b"><label>b. &nbsp; \(4, \ -7, \ 3\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg2" value="c"><label>c. &nbsp; \(-4, \ 7, \ 3\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg2" value="d"><label>d. &nbsp; \(4, \ 7, \ -3\)</label></div>
+    </div>
+
+    <!-- SOAL 3 -->
+    <div class="soal-card">
+        <div class="soal-number">3</div>
+        <p>Persamaan \(x(x+5) = 6\) jika diubah ke bentuk umum menjadi ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg3" value="a"><label>a. &nbsp; \(x^2 + 5x + 6 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg3" value="b"><label>b. &nbsp; \(x^2 + 5x - 6 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg3" value="c"><label>c. &nbsp; \(x^2 - 5x + 6 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg3" value="d"><label>d. &nbsp; \(x^2 - 5x - 6 = 0\)</label></div>
+    </div>
+
+    <!-- SOAL 4 -->
+    <div class="soal-card">
+        <div class="soal-number">4</div>
+        <p>Akar-akar dari persamaan \(x^2 - 7x + 12 = 0\) adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg4" value="a"><label>a. &nbsp; 2 dan 5</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg4" value="b"><label>b. &nbsp; 3 dan 4</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg4" value="c"><label>c. &nbsp; -3 dan -4</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg4" value="d"><label>d. &nbsp; -2 dan -5</label></div>
+    </div>
+
+    <!-- SOAL 5 -->
+    <div class="soal-card">
+        <div class="soal-number">5</div>
+        <p>Akar-akar persamaan \(x^2 - 16 = 0\) adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg5" value="a"><label>a. &nbsp; 16 dan -16</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg5" value="b"><label>b. &nbsp; 8 dan -8</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg5" value="c"><label>c. &nbsp; 4 dan -4</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg5" value="d"><label>d. &nbsp; 2 dan -2</label></div>
+    </div>
+
+    <!-- SOAL 6 -->
+    <div class="soal-card">
+        <div class="soal-number">6</div>
+        <p>Akar-akar persamaan \(2x^2 - 5x - 3 = 0\) adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg6" value="a"><label>a. &nbsp; 3 dan \(-\dfrac{1}{2}\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg6" value="b"><label>b. &nbsp; -3 dan \(\dfrac{1}{2}\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg6" value="c"><label>c. &nbsp; 1 dan -3</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg6" value="d"><label>d. &nbsp; 2 dan -1</label></div>
+    </div>
+
+    <!-- SOAL 7 -->
+    <div class="soal-card">
+        <div class="soal-number">7</div>
+        <p>Nilai diskriminan dari persamaan \(x^2 - 4x + 4 = 0\) adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg7" value="a"><label>a. &nbsp; 16</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg7" value="b"><label>b. &nbsp; 8</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg7" value="c"><label>c. &nbsp; 4</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg7" value="d"><label>d. &nbsp; 0</label></div>
+    </div>
+
+    <!-- SOAL 8 -->
+    <div class="soal-card">
+        <div class="soal-number">8</div>
+        <p>Jika diskriminan suatu persamaan kuadrat bernilai <strong>negatif</strong>, maka persamaan tersebut ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg8" value="a"><label>a. &nbsp; Mempunyai dua akar real berbeda</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg8" value="b"><label>b. &nbsp; Mempunyai dua akar real sama</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg8" value="c"><label>c. &nbsp; Tidak mempunyai akar real</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg8" value="d"><label>d. &nbsp; Mempunyai satu akar real</label></div>
+    </div>
+
+    <!-- SOAL 9 -->
+    <div class="soal-card">
+        <div class="soal-number">9</div>
+        <p>Persamaan \(x^2 - 6x + 9 = 0\) mempunyai ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg9" value="a"><label>a. &nbsp; Dua akar real berbeda</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg9" value="b"><label>b. &nbsp; Dua akar real sama</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg9" value="c"><label>c. &nbsp; Tidak mempunyai akar real</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg9" value="d"><label>d. &nbsp; Tiga akar</label></div>
+    </div>
+
+    <!-- SOAL 10 -->
+    <div class="soal-card">
+        <div class="soal-number">10</div>
+        <p>Persamaan kuadrat yang akar-akarnya <strong>2 dan 3</strong> adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg10" value="a"><label>a. &nbsp; \(x^2 + 5x + 6 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg10" value="b"><label>b. &nbsp; \(x^2 - 5x + 6 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg10" value="c"><label>c. &nbsp; \(x^2 + 6x - 5 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg10" value="d"><label>d. &nbsp; \(x^2 - 6x + 5 = 0\)</label></div>
+    </div>
+
+    <!-- SOAL 11 -->
+    <div class="soal-card">
+        <div class="soal-number">11</div>
+        <p>Jika jumlah akar-akar suatu persamaan kuadrat adalah <strong>7</strong> dan hasil kalinya <strong>10</strong>, maka persamaan kuadratnya adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg11" value="a"><label>a. &nbsp; \(x^2 - 7x + 10 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg11" value="b"><label>b. &nbsp; \(x^2 + 7x + 10 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg11" value="c"><label>c. &nbsp; \(x^2 - 10x + 7 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg11" value="d"><label>d. &nbsp; \(x^2 + 10x - 7 = 0\)</label></div>
+    </div>
+
+    <!-- SOAL 12 -->
+    <div class="soal-card">
+        <div class="soal-number">12</div>
+        <p>Diketahui persamaan \(x^2 - 5x + 6 = 0\) berakar \(x_1\) dan \(x_2\). Persamaan baru yang akar-akarnya \((x_1+1)\) dan \((x_2+1)\) adalah ....</p>
+        <div class="pilihan-option"><input type="radio" name="pg12" value="a"><label>a. &nbsp; \(x^2 - 5x + 6 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg12" value="b"><label>b. &nbsp; \(x^2 - 6x + 8 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg12" value="c"><label>c. &nbsp; \(x^2 - 7x + 10 = 0\)</label></div>
+        <div class="pilihan-option"><input type="radio" name="pg12" value="d"><label>d. &nbsp; \(x^2 - 8x + 12 = 0\)</label></div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-submit" onclick="showTab('soal-isian')">Lanjut ke Isian Singkat →</button>
+    </div>
+
+</div>
+
+<!-- ===================== TAB ISIAN SINGKAT ===================== -->
+<div id="soal-isian" class="tab-content">
+
+    <div class="section-title">✏️ B. Isian Singkat (6 Soal)</div>
+
+    <!-- SOAL 13 -->
+    <div class="soal-card">
+        <div class="soal-number">13</div>
+        <p>Tentukan variabel, nilai <strong>a, b, dan c</strong> dari persamaan:</p>
+        <p style="text-align:center;">\(5x^2 + 2x - 8 = 0\)</p>
+
+        <div class="langkah-isian">
+            <h5>Bentuk umum:</h5>
+            <div class="isian-group">
+                <input type="text" placeholder="Tuliskan bentuk umumnya...">
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Tentukan nilai:</h5>
+            <table class="tabel-isian">
+                <tr>
+                    <th>Nilai</th>
+                    <th>Jawaban</th>
+                </tr>
+                <tr>
+                    <td>Variabel</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(a\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(b\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(c\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- SOAL 14 -->
+    <div class="soal-card">
+        <div class="soal-number">14</div>
+        <p>Ubahlah ke bentuk umum, kemudian tentukan nilai <strong>a, b, dan c</strong>:</p>
+        <p style="text-align:center;">\(x(x - 3) = 10\)</p>
+
+        <div class="langkah-isian">
+            <h5>Langkah 1 - Ubah ke bentuk umum:</h5>
+            <div class="isian-group">
+                <textarea placeholder="Tuliskan langkah-langkah mengubah ke bentuk umum..."></textarea>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 2 - Tentukan nilai a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr>
+                    <th>Nilai</th>
+                    <th>Jawaban</th>
+                </tr>
+                <tr>
+                    <td>\(a\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(b\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(c\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- SOAL 15 -->
+    <div class="soal-card">
+        <div class="soal-number">15</div>
+        <p>Tentukan nilai <strong>a, b, c</strong>, kemudian tentukan <strong>akar-akar</strong> persamaan dengan faktorisasi:</p>
+        <p style="text-align:center;">\(x^2 - 9x + 20 = 0\)</p>
+
+        <div class="langkah-isian">
+            <h5>Tentukan a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr>
+                    <th>Nilai</th>
+                    <th>Jawaban</th>
+                </tr>
+                <tr>
+                    <td>\(a\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(b\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(c\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Faktorisasi:</h5>
+            <div class="isian-group">
+                <input type="text" placeholder="( ___ )( ___ ) = 0">
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Akar-akar:</h5>
+            <div class="isian-grid">
+                <div class="isian-group">
+                    <label>\(x_1\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+                <div class="isian-group">
+                    <label>\(x_2\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOAL 16 -->
+    <div class="soal-card">
+        <div class="soal-number">16</div>
+        <p>Tentukan nilai <strong>a, b, c</strong>, kemudian hitung nilai <strong>diskriminan</strong>:</p>
+        <p style="text-align:center;">\(3x^2 + 2x - 1 = 0\)</p>
+
+        <div class="langkah-isian">
+            <h5>Tentukan a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr>
+                    <th>Nilai</th>
+                    <th>Jawaban</th>
+                </tr>
+                <tr>
+                    <td>\(a\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(b\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(c\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Hitung diskriminan:</h5>
+            <div class="isian-group">
+                <label>\(D = b^2 - 4ac =\)</label>
+                <input type="text" placeholder="Tuliskan perhitungan D...">
+            </div>
+            <div class="isian-group">
+                <label>Nilai D =</label>
+                <input type="text" placeholder="...">
+            </div>
+        </div>
+    </div>
+
+    <!-- SOAL 17 -->
+    <div class="soal-card">
+        <div class="soal-number">17</div>
+        <p>Tentukan nilai <strong>a, b, c</strong>, nilai diskriminan, dan <strong>jenis akar</strong>:</p>
+        <p style="text-align:center;">\(x^2 + 2x + 10 = 0\)</p>
+
+        <div class="langkah-isian">
+            <h5>Tentukan a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr>
+                    <th>Nilai</th>
+                    <th>Jawaban</th>
+                </tr>
+                <tr>
+                    <td>\(a\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(b\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>\(c\) =</td>
+                    <td><input type="text" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Hitung diskriminan:</h5>
+            <div class="isian-group">
+                <input type="text" placeholder="D = ...">
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Jenis akar:</h5>
+            <div class="isian-group">
+                <input type="text" placeholder="Jenis akar persamaan ini adalah...">
+            </div>
+        </div>
+    </div>
+
+    <!-- SOAL 18 -->
+    <div class="soal-card">
+        <div class="soal-number">18</div>
+        <p>Buatlah <strong>persamaan kuadrat</strong> yang akar-akarnya <strong>4 dan -2</strong>.</p>
+
+        <div class="langkah-isian">
+            <h5>Hitung jumlah dan hasil kali akar:</h5>
+            <div class="isian-grid">
+                <div class="isian-group">
+                    <label>Jumlah akar \((x_1 + x_2)\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+                <div class="isian-group">
+                    <label>Hasil kali akar \((x_1 \times x_2)\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Persamaan kuadrat baru:</h5>
+            <div class="isian-group">
+                <input type="text" placeholder="x² - ( __ )x + ( __ ) = 0">
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-submit" onclick="showTab('soal-uraian')">Lanjut ke Uraian →</button>
+    </div>
+
+</div>
+
+<!-- ===================== TAB URAIAN ===================== -->
+<div id="soal-uraian" class="tab-content">
+
+    <div class="section-title">📄 C. Uraian (4 Soal)</div>
+
+    <!-- SOAL 19 -->
+    <div class="soal-card">
+        <div class="soal-number">19</div>
+        <p>Tentukan nilai <strong>a, b, c</strong>, kemudian tentukan akar-akar dengan <strong>faktorisasi (a = 1)</strong>:</p>
+        <p style="text-align:center;">\(x^2 + 3x - 10 = 0\)</p>
+
+        <div class="langkah-isian">
+            <h5>Langkah 1 - Tentukan a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr><th>Nilai</th><th>Jawaban</th></tr>
+                <tr><td>\(a\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(b\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(c\) =</td><td><input type="text" placeholder="..."></td></tr>
+            </table>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 2 - Cari dua bilangan:</h5>
+            <div class="isian-grid">
+                <div class="isian-group">
+                    <label>Dijumlahkan =</label>
+                    <input type="text" placeholder="...">
+                </div>
+                <div class="isian-group">
+                    <label>Dikalikan =</label>
+                    <input type="text" placeholder="...">
+                </div>
+            </div>
+            <div class="isian-group">
+                <label>Bilangan tersebut adalah:</label>
+                <input type="text" placeholder="... dan ...">
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 3 - Faktorkan:</h5>
+            <div class="isian-group">
+                <textarea placeholder="Tuliskan proses faktorisasi di sini..."></textarea>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Akar-akarnya:</h5>
+            <div class="isian-grid">
+                <div class="isian-group">
+                    <label>\(x_1\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+                <div class="isian-group">
+                    <label>\(x_2\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOAL 19b -->
+    <div class="soal-card">
+        <div class="soal-number" style="background:#e53e3e;">19b</div>
+        <p>Tentukan nilai <strong>a, b, c</strong>, kemudian tentukan akar-akar dengan <strong>faktorisasi (a ≠ 1)</strong>:</p>
+        <p style="text-align:center;">\(2x^2 + 7x + 3 = 0\)</p>
+
+        <div class="langkah-isian">
+            <h5>Langkah 1 - Tentukan a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr><th>Nilai</th><th>Jawaban</th></tr>
+                <tr><td>\(a\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(b\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(c\) =</td><td><input type="text" placeholder="..."></td></tr>
+            </table>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 2 - Kalikan a dan c:</h5>
+            <div class="isian-group">
+                <label>\(a \times c\) =</label>
+                <input type="text" placeholder="... × ... = ...">
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 3 - Cari dua bilangan:</h5>
+            <div class="isian-grid">
+                <div class="isian-group">
+                    <label>Dijumlahkan =</label>
+                    <input type="text" placeholder="...">
+                </div>
+                <div class="isian-group">
+                    <label>Dikalikan =</label>
+                    <input type="text" placeholder="...">
+                </div>
+            </div>
+            <div class="isian-group">
+                <label>Bilangan tersebut adalah:</label>
+                <input type="text" placeholder="... dan ...">
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 4 - Pecah suku tengah dan faktorkan:</h5>
+            <div class="isian-group">
+                <textarea placeholder="Tuliskan proses pemecahan dan faktorisasi di sini..."></textarea>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Akar-akarnya:</h5>
+            <div class="isian-grid">
+                <div class="isian-group">
+                    <label>\(x_1\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+                <div class="isian-group">
+                    <label>\(x_2\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOAL 20 -->
+    <div class="soal-card">
+        <div class="soal-number">20</div>
+        <p>Tentukan nilai <strong>a, b, c</strong>, nilai diskriminan, dan <strong>jenis akar</strong>:</p>
+        <p style="text-align:center;">\(2x^2 - 4x + 5 = 0\)</p>
+
+        <div class="langkah-isian">
+            <h5>Langkah 1 - Tentukan a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr><th>Nilai</th><th>Jawaban</th></tr>
+                <tr><td>\(a\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(b\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(c\) =</td><td><input type="text" placeholder="..."></td></tr>
+            </table>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 2 - Hitung diskriminan:</h5>
+            <div class="isian-group">
+                <label>\(D = b^2 - 4ac\)</label>
+                <textarea placeholder="D = ( __ )² - 4( __ )( __ ) = ... - ... = ..."></textarea>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 3 - Kesimpulan jenis akar:</h5>
+            <div class="isian-group">
+                <input type="text" placeholder="Karena D = ..., maka persamaan ini ...">
+            </div>
+        </div>
+    </div>
+
+    <!-- SOAL 21 -->
+    <div class="soal-card">
+        <div class="soal-number">21</div>
+        <p>Diketahui persamaan kuadrat \(x^2 - 8x + 15 = 0\) dengan akar-akar \(x_1\) dan \(x_2\). Buatlah <strong>persamaan kuadrat baru</strong> yang akar-akarnya \((x_1+2)\) dan \((x_2+2)\)!</p>
+
+        <div class="langkah-isian">
+            <h5>Langkah 1 - Tentukan a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr><th>Nilai</th><th>Jawaban</th></tr>
+                <tr><td>\(a\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(b\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(c\) =</td><td><input type="text" placeholder="..."></td></tr>
+            </table>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 2 - Jumlah dan hasil kali akar:</h5>
+            <div class="isian-grid">
+                <div class="isian-group">
+                    <label>\(x_1 + x_2 = \dfrac{-b}{a}\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+                <div class="isian-group">
+                    <label>\(x_1 \times x_2 = \dfrac{c}{a}\) =</label>
+                    <input type="text" placeholder="...">
+                </div>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 3 - Jumlah akar baru:</h5>
+            <div class="isian-group">
+                <textarea placeholder="(x₁+2) + (x₂+2) = x₁ + x₂ + 4 = ... + 4 = ..."></textarea>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 4 - Hasil kali akar baru:</h5>
+            <div class="isian-group">
+                <textarea placeholder="(x₁+2)(x₂+2) = x₁x₂ + 2(x₁+x₂) + 4 = ... + 2(...) + 4 = ..."></textarea>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 5 - Persamaan kuadrat baru:</h5>
+            <div class="isian-group">
+                <input type="text" placeholder="x² - ( __ )x + ( __ ) = 0">
+            </div>
+        </div>
+    </div>
+
+    <!-- SOAL 22 -->
+    <div class="soal-card">
+        <div class="soal-number">22</div>
+        <p>Suatu persegi panjang memiliki luas <strong>35 cm²</strong>. Panjangnya <strong>(x+2) cm</strong> dan lebarnya <strong>x cm</strong>. Tentukan ukuran persegi panjang tersebut!</p>
+
+        <div class="langkah-isian">
+            <h5>Langkah 1 - Buat persamaan kuadrat:</h5>
+            <div class="isian-group">
+                <label>Luas = panjang × lebar</label>
+                <textarea placeholder="... × ... = 35&#10;... = 35&#10;... = 0"></textarea>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 2 - Tentukan a, b, c:</h5>
+            <table class="tabel-isian">
+                <tr><th>Nilai</th><th>Jawaban</th></tr>
+                <tr><td>\(a\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(b\) =</td><td><input type="text" placeholder="..."></td></tr>
+                <tr><td>\(c\) =</td><td><input type="text" placeholder="..."></td></tr>
+            </table>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 3 - Faktorisasi:</h5>
+            <div class="isian-group">
+                <textarea placeholder="a × c = ...&#10;Dua bilangan: dijumlahkan = ..., dikalikan = ...&#10;Bilangan tersebut: ... dan ...&#10;( __ )( __ ) = 0&#10;x = ... atau x = ..."></textarea>
+            </div>
+        </div>
+
+        <div class="langkah-isian">
+            <h5>Langkah 4 - Kesimpulan:</h5>
+            <div class="isian-group">
+                <label>Karena ukuran tidak mungkin negatif, maka x =</label>
+                <input type="text" placeholder="...">
+            </div>
+            <div class="isian-grid">
+                <div class="isian-group">
+                    <label>Lebar = ___ cm</label>
+                    <input type="text" placeholder="...">
+                </div>
+                <div class="isian-group">
+                    <label>Panjang = ___ cm</label>
+                    <input type="text" placeholder="...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-submit" onclick="cekJawaban()">✅ Selesai & Lihat Skor</button>
+        <button class="btn-reset" onclick="resetSemua()">🔄 Reset Jawaban</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Cetak Soal</button>
+    </div>
+
+</div>
+
+<!-- ===================== TAB KUNCI JAWABAN ===================== -->
+<div id="kunci" class="tab-content">
+
+    <div class="section-title">🔑 Kunci Jawaban</div>
+
+    <!-- SKOR -->
+    <div class="skor-container" id="hasil-skor" style="display:none;">
+        <div class="skor-label">Nilai Pilihan Ganda Anda</div>
+        <div class="skor-angka" id="angka-skor">0</div>
+        <div class="skor-label">dari total nilai 100</div>
+        <div class="predikat" id="predikat-skor">-</div>
+    </div>
+
+    <!-- KUNCI PG -->
+    <div class="kunci-card">
+        <h3>📝 A. Kunci Pilihan Ganda</h3>
+        <table>
+            <tr>
+                <th>No</th>
+                <th>Jawaban</th>
+                <th>Penjelasan</th>
+            </tr>
+            <tr><td>1</td><td><span class="badge">C</span></td><td>\(2x^2 - 5x + 1 = 0\) memiliki pangkat tertinggi 2</td></tr>
+            <tr><td>2</td><td><span class="badge">B</span></td><td>\(a=4, \ b=-7, \ c=3\)</td></tr>
+            <tr><td>3</td><td><span class="badge">B</span></td><td>\(x^2+5x=6 \Rightarrow x^2+5x-6=0\)</td></tr>
+            <tr><td>4</td><td><span class="badge">B</span></td><td>\((x-3)(x-4)=0 \Rightarrow x=3 \text{ atau } x=4\)</td></tr>
+            <tr><td>5</td><td><span class="badge">C</span></td><td>\((x-4)(x+4)=0 \Rightarrow x=4 \text{ atau } x=-4\)</td></tr>
+            <tr><td>6</td><td><span class="badge">A</span></td><td>\((2x+1)(x-3)=0 \Rightarrow x=-\frac{1}{2} \text{ atau } x=3\)</td></tr>
+            <tr><td>7</td><td><span class="badge">D</span></td><td>\(D=16-4(1)(4)=16-16=0\)</td></tr>
+            <tr><td>8</td><td><span class="badge">C</span></td><td>\(D < 0\) → Tidak mempunyai akar real</td></tr>
+            <tr><td>9</td><td><span class="badge">B</span></td><td>\(D=36-36=0\) → Dua akar real sama</td></tr>
+            <tr><td>10</td><td><span class="badge">B</span></td><td>\(x_1+x_2=5, \ x_1 x_2=6 \Rightarrow x^2-5x+6=0\)</td></tr>
+            <tr><td>11</td><td><span class="badge">A</span></td><td>\(x^2-7x+10=0\)</td></tr>
+            <tr><td>12</td><td><span class="badge">C</span></td><td>Jumlah baru=7, Hasil kali baru=10 → \(x^2-7x+10=0\)</td></tr>
+        </table>
+    </div>
+
+    <!-- KUNCI ISIAN -->
+    <div class="kunci-card">
+        <h3>✏️ B. Kunci Isian Singkat</h3>
+
+        <div class="jawaban-benar">
+            <strong>Soal 13.</strong> \(5x^2 + 2x - 8 = 0\)<br>
+            Variabel = \(x\) &nbsp;|&nbsp; \(a = 5\) &nbsp;|&nbsp; \(b = 2\) &nbsp;|&nbsp; \(c = -8\)
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 14.</strong> \(x(x-3) = 10\)<br>
+            \(x^2 - 3x = 10 \Rightarrow x^2 - 3x - 10 = 0\)<br>
+            \(a = 1\) &nbsp;|&nbsp; \(b = -3\) &nbsp;|&nbsp; \(c = -10\)
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 15.</strong> \(x^2 - 9x + 20 = 0\)<br>
+            \(a=1, \ b=-9, \ c=20\)<br>
+            Faktorisasi: \((x-5)(x-4) = 0\)<br>
+            Akar-akar: \(x = 5\) atau \(x = 4\)
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 16.</strong> \(3x^2 + 2x - 1 = 0\)<br>
+            \(a=3, \ b=2, \ c=-1\)<br>
+            \(D = (2)^2 - 4(3)(-1) = 4 + 12 = \mathbf{16}\)
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 17.</strong> \(x^2 + 2x + 10 = 0\)<br>
+            \(a=1, \ b=2, \ c=10\)<br>
+            \(D = 4 - 40 = -36\)<br>
+            Jenis akar: <strong>Tidak mempunyai akar real</strong>
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 18.</strong> Akar-akar: 4 dan -2<br>
+            Jumlah = \(4 + (-2) = 2\)<br>
+            Hasil kali = \(4 \times (-2) = -8\)<br>
+            Persamaan: \(\mathbf{x^2 - 2x - 8 = 0}\)
+        </div>
+    </div>
+
+    <!-- KUNCI URAIAN -->
+    <div class="kunci-card">
+        <h3>📄 C. Kunci Uraian</h3>
+
+        <div class="jawaban-benar">
+            <strong>Soal 19.</strong> \(x^2 + 3x - 10 = 0\) &nbsp; (a = 1)<br>
+            \(a=1, \ b=3, \ c=-10\)<br>
+            Dua bilangan: dijumlahkan = 3, dikalikan = -10<br>
+            Bilangan tersebut: <strong>5 dan -2</strong><br>
+            \((x+5)(x-2) = 0\)<br>
+            \(\boxed{x = -5 \text{ atau } x = 2}\)
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 19b.</strong> \(2x^2 + 7x + 3 = 0\) &nbsp; (a ≠ 1)<br>
+            \(a=2, \ b=7, \ c=3\)<br>
+            \(a \times c = 2 \times 3 = 6\)<br>
+            Dua bilangan: dijumlahkan = 7, dikalikan = 6 → <strong>6 dan 1</strong><br>
+            \(2x^2 + 6x + 1x + 3 = 0\)<br>
+            \(2x(x+3) + 1(x+3) = 0\)<br>
+            \((2x+1)(x+3) = 0\)<br>
+            \(\boxed{x = -\dfrac{1}{2} \text{ atau } x = -3}\)
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 20.</strong> \(2x^2 - 4x + 5 = 0\)<br>
+            \(a=2, \ b=-4, \ c=5\)<br>
+            \(D = (-4)^2 - 4(2)(5) = 16 - 40 = -24\)<br>
+            Karena \(D = -24 < 0\): <strong>Tidak mempunyai akar real</strong>
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 21.</strong> \(x^2 - 8x + 15 = 0\)<br>
+            \(a=1, \ b=-8, \ c=15\)<br>
+            \(x_1+x_2 = 8\) &nbsp; dan &nbsp; \(x_1 \times x_2 = 15\)<br>
+            Jumlah akar baru: \(8 + 4 = 12\)<br>
+            Hasil kali akar baru: \(15 + 2(8) + 4 = 35\)<br>
+            \(\boxed{x^2 - 12x + 35 = 0}\)
+        </div>
+
+        <div class="jawaban-benar">
+            <strong>Soal 22.</strong> Persegi panjang, luas = 35 cm²<br>
+            \(x(x+2) = 35 \Rightarrow x^2 + 2x - 35 = 0\)<br>
+            \(a=1, \ b=2, \ c=-35\)<br>
+            \(a \times c = -35\) → bilangan: <strong>7 dan -5</strong><br>
+            \((x+7)(x-5) = 0 \Rightarrow x=-7 \text{ atau } x=5\)<br>
+            Karena ukuran positif: \(x = 5\)<br>
+            <strong>Lebar = 5 cm, Panjang = 7 cm</strong>
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================== TAB PEDOMAN ===================== -->
+<div id="pedoman" class="tab-content">
+
+    <div class="section-title">📊 Pedoman Penskoran</div>
+
+    <div class="pedoman-card">
+        <h2 style="color:#1a365d; margin-bottom:15px;">Rincian Bobot Soal</h2>
+        <table>
+            <tr>
+                <th>Bagian</th>
+                <th>Bobot Per Soal</th>
+                <th>Jumlah Soal</th>
+                <th>Total Skor</th>
+            </tr>
+            <tr>
+                <td>📝 Pilihan Ganda</td>
+                <td>2</td>
+                <td>12</td>
+                <td><strong>24</strong></td>
+            </tr>
+            <tr>
+                <td>✏️ Isian Singkat</td>
+                <td>4</td>
+                <td>6</td>
+                <td><strong>24</strong></td>
+            </tr>
+            <tr>
+                <td>📄 Uraian (19, 19b, 20)</td>
+                <td>6</td>
+                <td>3</td>
+                <td><strong>18</strong></td>
+            </tr>
+            <tr>
+                <td>📄 Uraian (21, 22)</td>
+                <td>7</td>
+                <td>2</td>
+                <td><strong>14</strong></td>
+            </tr>
+            <tr style="background:#ebf8ff; font-weight:bold;">
+                <td>Total</td>
+                <td>-</td>
+                <td>23</td>
+                <td>80</td>
+            </tr>
+        </table>
+
+        <div class="rumus-box" style="margin-top:20px;">
+            <p>Nilai Akhir = (Skor yang diperoleh ÷ 80) × 100</p>
+        </div>
+    </div>
+
+    <div class="pedoman-card">
+        <h2 style="color:#1a365d; margin-bottom:15px;">Kriteria Penilaian</h2>
+        <table>
+            <tr>
+                <th>Nilai</th>
+                <th>Predikat</th>
+                <th>Keterangan</th>
+            </tr>
+            <tr>
+                <td>90 – 100</td>
+                <td>⭐ Sangat Baik</td>
+                <td>Lanjut ke pengayaan</td>
+            </tr>
+            <tr>
+                <td>75 – 89</td>
+                <td>✅ Baik</td>
+                <td>Sudah mencapai KKM</td>
+            </tr>
+            <tr>
+                <td>60 – 74</td>
+                <td>⚠️ Cukup</td>
+                <td>Perlu latihan tambahan</td>
+            </tr>
+            <tr>
+                <td>&lt; 60</td>
+                <td>❌ Perlu Bimbingan</td>
+                <td>Wajib remedial</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="pedoman-card">
+        <h2 style="color:#1a365d; margin-bottom:15px;">Rubrik Penilaian Uraian</h2>
+        <table>
+            <tr>
+                <th>Kriteria</th>
+                <th>Skor</th>
+                <th>Keterangan</th>
+            </tr>
+            <tr>
+                <td>Jawaban lengkap dan benar</td>
+                <td>Penuh</td>
+                <td>Semua langkah benar dan tepat</td>
+            </tr>
+            <tr>
+                <td>Langkah benar, hasil salah</td>
+                <td>75%</td>
+                <td>Proses benar, kesalahan hitung</td>
+            </tr>
+            <tr>
+                <td>Sebagian langkah benar</td>
+                <td>50%</td>
+                <td>Memahami konsep sebagian</td>
+            </tr>
+            <tr>
+                <td>Ada usaha tapi salah</td>
+                <td>25%</td>
+                <td>Mencoba tapi belum paham</td>
+            </tr>
+            <tr>
+                <td>Tidak dijawab</td>
+                <td>0</td>
+                <td>Kosong</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+</div><!-- END CONTENT -->
+
+<script>
+    // FUNGSI TAB
+    function showTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        const tabs = ['materi','soal-pg','soal-isian','soal-uraian','kunci','pedoman'];
+        const idx = tabs.indexOf(tabId);
+        document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // KUNCI JAWABAN PG
+    const kunciPG = {
+        pg1: 'c', pg2: 'b', pg3: 'b',
+        pg4: 'b', pg5: 'c', pg6: 'a',
+        pg7: 'd', pg8: 'c', pg9: 'b',
+        pg10: 'b', pg11: 'a', pg12: 'c'
+    };
+
+    // CEK JAWABAN
+    function cekJawaban() {
+        let benar = 0;
+        let total = 12;
+
+        for (let key in kunciPG) {
+            const selected = document.querySelector(`input[name="${key}"]:checked`);
+            if (selected && selected.value === kunciPG[key]) {
+                benar++;
+            }
+        }
+
+        const skorPG = benar * 2;
+        const nilaiAkhir = Math.round((skorPG / 24) * 100);
+
+        let predikat = '';
+        if (nilaiAkhir >= 90) predikat = '⭐ Sangat Baik';
+        else if (nilaiAkhir >= 75) predikat = '✅ Baik';
+        else if (nilaiAkhir >= 60) predikat = '⚠️ Cukup';
+        else predikat = '❌ Perlu Bimbingan';
+
+        showTab('kunci');
+
+        setTimeout(() => {
+            const hasilEl = document.getElementById('hasil-skor');
+            hasilEl.style.display = 'block';
+            document.getElementById('angka-skor').textContent = nilaiAkhir;
+            document.getElementById('predikat-skor').textContent = predikat;
+        }, 300);
+
+        alert(`✅ Pilihan Ganda selesai dicek!\n\nBenar: ${benar} dari ${total} soal\nSkor PG: ${skorPG} dari 24\n\nLihat tab Kunci Jawaban untuk pembahasan lengkap.`);
+    }
+
+    // RESET
+    function resetSemua() {
+        if (confirm('Apakah Anda yakin ingin mereset semua jawaban?')) {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('input[type="text"]').forEach(i => i.value = '');
+            document.querySelectorAll('textarea').forEach(t => t.value = '');
+            document.getElementById('hasil-skor').style.display = 'none';
+            showTab('soal-pg');
+            alert('Semua jawaban telah direset!');
+        }
+    }
+
+    // SET TANGGAL OTOMATIS
+    window.onload = function() {
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('tanggal').value = today;
+    }
+</script>
+
+</body>
+</html>
